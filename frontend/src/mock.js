@@ -47,11 +47,11 @@ export const moods = [
 
 export const songs = {
   1: [ // Cheerful
-    { id: 1, title: "Good Vibes Only", artist: "The Happiness Band", duration: "3:45", plays: 1234, imageUrl: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400" },
-    { id: 2, title: "Sunshine Day", artist: "Happy Tunes", duration: "3:20", plays: 987, imageUrl: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400" },
-    { id: 3, title: "Dancing in the Morning", artist: "Joy Makers", duration: "4:10", plays: 1567, imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400" },
-    { id: 4, title: "Happy Feet", artist: "Upbeat Crew", duration: "3:55", plays: 2341, imageUrl: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400" },
-    { id: 5, title: "Smile More", artist: "Positive Vibes", duration: "3:30", plays: 876, imageUrl: "https://images.unsplash.com/photo-1445985543470-41fba5c3144a?w=400" }
+    { id: 1, title: "Good Vibes Only", artist: "The Happiness Band", duration: "3:45", plays: 1234, imageUrl: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400", audioUrl: "https://cdn.pixabay.com/audio/2022/03/10/audio_4a1ad84211.mp3" },
+    { id: 2, title: "Sunshine Day", artist: "Happy Tunes", duration: "3:20", plays: 987, imageUrl: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400", audioUrl: "https://cdn.pixabay.com/audio/2024/03/18/audio_13a39c9326.mp3" },
+    { id: 3, title: "Dancing in the Morning", artist: "Joy Makers", duration: "4:10", plays: 1567, imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400", audioUrl: "https://cdn.pixabay.com/audio/2022/05/13/audio_1e0e049ee9.mp3" },
+    { id: 4, title: "Happy Feet", artist: "Upbeat Crew", duration: "3:55", plays: 2341, imageUrl: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400", audioUrl: "https://cdn.pixabay.com/audio/2022/08/02/audio_884fe5c21c.mp3" },
+    { id: 5, title: "Smile More", artist: "Positive Vibes", duration: "3:30", plays: 876, imageUrl: "https://images.unsplash.com/photo-1445985543470-41fba5c3144a?w=400", audioUrl: "https://cdn.pixabay.com/audio/2023/10/30/audio_24b08c8bcb.mp3" }
   ],
   2: [ // Sad
     { id: 6, title: "Rainy Days", artist: "Melancholy Souls", duration: "4:20", plays: 2134, imageUrl: "https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400" },
