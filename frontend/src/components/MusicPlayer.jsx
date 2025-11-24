@@ -143,14 +143,14 @@ export default function MusicPlayer({ currentSong, playlist, onNext, onPrevious 
         <div className="mb-4">
           <Slider
             value={[progress]}
-            onValueChange={(value) => setProgress(value[0])}
+            onValueChange={handleProgressChange}
             max={100}
-            step={1}
+            step={0.1}
             className="w-full"
           />
           <div className="flex justify-between text-xs text-gray-500 mt-1">
-            <span>{Math.floor((progress / 100) * parseInt(currentSong.duration.split(':')[0]) * 60 + (progress / 100) * parseInt(currentSong.duration.split(':')[1]))}:{Math.floor((progress / 100) * parseInt(currentSong.duration.split(':')[1])).toString().padStart(2, '0')}</span>
-            <span>{currentSong.duration}</span>
+            <span>{formatTime(currentTime)}</span>
+            <span>{formatTime(duration)}</span>
           </div>
         </div>
 
