@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, SkipForward, SkipBack, Volume2, Heart, Share2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Slider } from './ui/slider';
@@ -9,24 +9,97 @@ export default function MusicPlayer({ currentSong, playlist, onNext, onPrevious 
   const [progress, setProgress] = useState(0);
   const [volume, setVolume] = useState(70);
   const [isLiked, setIsLiked] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const audioRef = useRef(null);
 
+  // Initialize audio element
   useEffect(() => {
-    if (!currentSong) return;
-    
-    let interval;
-    if (isPlaying) {
-      interval = setInterval(() => {
-        setProgress(prev => {
-          if (prev >= 100) {
-            onNext();
-            return 0;
-          }
-          return prev + 0.5;
-        });
-      }, 300);
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+      audioRef.current.volume = volume / 100;
+      
+      // Audio event listeners
+      audioRef.current.addEventListener('timeupdate', handleTimeUpdate);
+      audioRef.current.addEventListener('ended', handleSongEnd);
+      audioRef.current.addEventListener('loadedmetadata', handleLoadedMetadata);
     }
-    return () => clearInterval(interval);
-  }, [isPlaying, currentSong, onNext]);
+    
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.removeEventListener('timeupdate', handleTimeUpdate);
+        audioRef.current.removeEventListener('ended', handleSongEnd);
+        audioRef.current.removeEventListener('loadedmetadata', handleLoadedMetadata);
+        audioRef.current.pause();
+      }
+    };
+  }, []);
+
+  // Load new song
+  useEffect(() => {
+    if (!currentSong || !audioRef.current) return;
+    
+    audioRef.current.src = currentSong.audioUrl;
+    audioRef.current.load();
+    setProgress(0);
+    setCurrentTime(0);
+    
+    if (isPlaying) {
+      audioRef.current.play().catch(err => {
+        console.error('Error playing audio:', err);
+        setIsPlaying(false);
+      });
+    }
+  }, [currentSong]);
+
+  // Handle play/pause state
+  useEffect(() => {
+    if (!audioRef.current) return;
+    
+    if (isPlaying) {
+      audioRef.current.play().catch(err => {
+        console.error('Error playing audio:', err);
+        setIsPlaying(false);
+      });
+    } else {
+      audioRef.current.pause();
+    }
+  }, [isPlaying]);
+
+  // Handle volume changes
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume / 100;
+    }
+  }, [volume]);
+
+  const handleTimeUpdate = () => {
+    if (audioRef.current) {
+      const current = audioRef.current.currentTime;
+      const total = audioRef.current.duration;
+      setCurrentTime(current);
+      setProgress((current / total) * 100 || 0);
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    if (audioRef.current) {
+      setDuration(audioRef.current.duration);
+    }
+  };
+
+  const handleSongEnd = () => {
+    onNext();
+    setProgress(0);
+  };
+
+  const handleProgressChange = (value) => {
+    const newProgress = value[0];
+    setProgress(newProgress);
+    if (audioRef.current && duration) {
+      audioRef.current.currentTime = (newProgress / 100) * duration;
+    }
+  };
 
   const togglePlay = () => {
     setIsPlaying(!isPlaying);
