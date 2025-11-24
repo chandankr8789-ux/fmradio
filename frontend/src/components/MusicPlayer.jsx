@@ -102,13 +102,21 @@ export default function MusicPlayer({ currentSong, playlist, onNext, onPrevious 
   };
 
   const togglePlay = () => {
-    setIsPlaying(!isPlaying);
-    if (!isPlaying) {
+    const newPlayingState = !isPlaying;
+    setIsPlaying(newPlayingState);
+    if (newPlayingState) {
       toast({
         title: "Now Playing",
         description: `${currentSong?.title} - ${currentSong?.artist}`,
       });
     }
+  };
+
+  const formatTime = (timeInSeconds) => {
+    if (!timeInSeconds || isNaN(timeInSeconds)) return '0:00';
+    const minutes = Math.floor(timeInSeconds / 60);
+    const seconds = Math.floor(timeInSeconds % 60);
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
   const handleLike = () => {
